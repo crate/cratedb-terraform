@@ -52,3 +52,8 @@ locals {
     crate_username = "admin"
   }
 }
+
+resource "aws_placement_group" "placement_group" {
+  name     = var.config.project_name
+  strategy = "cluster"
+}

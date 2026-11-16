@@ -166,6 +166,7 @@ resource "aws_instance" "cratedb_node" {
   instance_type        = var.instance_type
   key_name             = var.ssh_keypair
   availability_zone    = element(var.availability_zones, count.index)
+  placement_group_id   = aws_placement_group.placement_group.placement_group_id
   user_data_base64     = data.cloudinit_config.config[count.index].rendered
   monitoring           = var.enable_utility_vm
   iam_instance_profile = var.instance_profile
