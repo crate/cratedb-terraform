@@ -134,11 +134,12 @@ data "aws_ami" "amazon_linux_utilities" {
 resource "aws_instance" "utilities" {
   count = var.enable_utility_vm ? 1 : 0
 
-  ami               = data.aws_ami.amazon_linux_utilities.id
-  instance_type     = var.utility_vm.instance_type
-  key_name          = var.ssh_keypair
-  availability_zone = element(var.availability_zones, count.index)
-  user_data_base64  = data.cloudinit_config.config_utilities.rendered
+  ami                = data.aws_ami.amazon_linux_utilities.id
+  instance_type      = var.utility_vm.instance_type
+  key_name           = var.ssh_keypair
+  availability_zone  = element(var.availability_zones, count.index)
+  placement_group_id = aws_placement_group.placement_group.placement_group_id
+  user_data_base64   = data.cloudinit_config.config_utilities.rendered
 
   primary_network_interface {
     network_interface_id = aws_network_interface.utilities_interface[count.index].id
