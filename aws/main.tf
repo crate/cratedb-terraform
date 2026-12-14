@@ -4,7 +4,7 @@ terraform {
   required_providers {
     aws = {
       source  = "aws"
-      version = "~> 6.68"
+      version = "~> 6.75"
     }
 
     cloudinit = {

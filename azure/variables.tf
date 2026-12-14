@@ -42,7 +42,7 @@ variable "vm" {
     user                 = "cratedb-vmadmin"
     disk_size_gb         = 500
     storage_account_type = "Premium_LRS"
-    size                 = "Standard_DS12_v2"
+    size                 = "Standard_D4as_v7"
     ssh_access           = true
   }
 
