@@ -91,7 +91,7 @@ write_files:
     path: /etc/prometheus/prometheus.yml
   - content: |
       ${sql_exporter_config}
-    path: /etc/prometheus/sql_exporter.yml
+    path: /etc/sql_exporter/sql_exporter.yml
   - content: |
       collector_name: cratedb_standard
 
@@ -144,7 +144,7 @@ write_files:
       User=sql_exporter
       Group=sql_exporter
       WorkingDirectory=/etc/prometheus
-      ExecStart=/usr/local/bin/sql_exporter --config.file=/etc/prometheus/sql_exporter.yml
+      ExecStart=/usr/local/bin/sql_exporter --config.file=/etc/sql_exporter/sql_exporter.yml
       Restart=on-failure
       RestartSec=5s
 
